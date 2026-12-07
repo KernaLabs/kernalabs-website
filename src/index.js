@@ -3,6 +3,12 @@ import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
+import { init as initFullstory } from '@fullstory/browser';
+
+initFullstory({
+  orgId: 'o-25JZ3N-na1',
+  devMode: process.env.NODE_ENV !== 'production',
+});
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(

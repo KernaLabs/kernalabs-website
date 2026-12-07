@@ -6,8 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### Development
 - `npm start` - Run the development server on http://localhost:3000
-- `npm test` - Run tests in interactive watch mode
-- `npm run build` - Build for production to the `build` folder
+- `npm run build` - Build for production to the `build` folder (Vite; hashed bundles go to `build/static/`)
+- `npm run preview` - Serve the production build locally
 
 ### Image Optimization
 - `npm run optimize-images` - Process and optimize all images in public/images (creates multiple sizes + WebP/AVIF formats)
@@ -19,10 +19,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Architecture
 
-This is a React-based marketing website for KernaLabs, built with Create React App and styled with Tailwind CSS. The site features a modern, performance-optimized single-page application with lazy loading and responsive design.
+This is a React-based marketing website for KernaLabs, built with Vite and styled with Tailwind CSS. The site features a modern, performance-optimized single-page application with lazy loading and responsive design.
 
 ### Core Structure
-- **App.js**: Root component that handles loading state, preloads critical assets, and renders Navbar and LandingPage
+- **App.jsx**: Root component that handles loading state, preloads critical assets, and renders Navbar and LandingPage
 - **components/LandingPage.jsx**: Main landing page with hero section, therapeutic cards, team carousel, partners, and media sections
 - **components/Navbar.jsx**: Navigation component with smooth scroll behavior
 - **data/teamMembers.js**: Contains core team and advisor information

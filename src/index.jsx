@@ -7,7 +7,7 @@ import { init as initFullstory } from '@fullstory/browser';
 
 initFullstory({
   orgId: 'o-25JZ3N-na1',
-  devMode: process.env.NODE_ENV !== 'production',
+  devMode: !import.meta.env.PROD,
 });
 
 const root = ReactDOM.createRoot(document.getElementById('root'));

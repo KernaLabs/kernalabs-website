@@ -7,7 +7,7 @@ interactive animations.
 
 ## Tech Stack
 
-- **React 18** (Create React App / `react-scripts`)
+- **React 18** built with **Vite**
 - **Tailwind CSS** for styling
 - **sharp** for build-time responsive image generation (WebP/AVIF variants)
 
@@ -23,8 +23,8 @@ npm start        # run the dev server at http://localhost:3000
 | Command | Description |
 | --- | --- |
 | `npm start` | Start the development server with hot reload |
-| `npm test` | Run the test suite in watch mode |
 | `npm run build` | Build the production bundle into `build/` |
+| `npm run preview` | Serve the production build locally |
 | `npm run optimize-images` | Generate responsive image variants and refresh `src/config/imageManifest.json` |
 | `npm run build:with-images` | Optimize images, then build for production |
 | `npm run deploy` | Publish `build/` to GitHub Pages |

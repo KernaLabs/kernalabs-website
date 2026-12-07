@@ -25,6 +25,8 @@ npm start        # run the dev server at http://localhost:3000
 | `npm start` | Start the development server with hot reload |
 | `npm run build` | Build the production bundle into `build/` |
 | `npm run preview` | Serve the production build locally |
+| `npm test` | Run the Vitest suite in watch mode (`npx vitest run` runs once) |
+| `npm run lint` | Lint with ESLint |
 | `npm run optimize-images` | Generate responsive image variants and refresh `src/config/imageManifest.json` |
 | `npm run build:with-images` | Optimize images, then build for production |
 | `npm run deploy` | Publish `build/` to GitHub Pages |

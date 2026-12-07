@@ -10,4 +10,9 @@ export default defineConfig({
     outDir: 'build',
     assetsDir: 'static',
   },
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    setupFiles: './src/setupTests.js',
+  },
 });

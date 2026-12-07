@@ -8,6 +8,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npm start` - Run the development server on http://localhost:3000
 - `npm run build` - Build for production to the `build` folder (Vite; hashed bundles go to `build/static/`)
 - `npm run preview` - Serve the production build locally
+- `npm test` - Run Vitest in watch mode; `npx vitest run` runs once (config in `vite.config.mjs`, setup in `src/setupTests.js`)
+- `npm run lint` - Lint with ESLint (`eslint.config.mjs`)
 
 ### Image Optimization
 - `npm run optimize-images` - Process and optimize all images in public/images (creates multiple sizes + WebP/AVIF formats)

@@ -41,9 +41,6 @@ module.exports = {
       transitionProperty: {
         'transform': 'transform',
       },
-      transitionTimingFunction: {
-        'carousel': 'cubic-bezier(0.4, 0, 0.2, 1)',
-      },
       transitionDuration: {
         '500': '500ms',
       },
@@ -131,6 +128,7 @@ module.exports = {
         '2000': '2000ms',
       },
       transitionTimingFunction: {
+        'carousel': 'cubic-bezier(0.4, 0, 0.2, 1)',
         'out-expo': 'cubic-bezier(0.19, 1, 0.22, 1)',
         'out-circ': 'cubic-bezier(0, 0.55, 0.45, 1)',
         'in-out-expo': 'cubic-bezier(0.87, 0, 0.13, 1)',

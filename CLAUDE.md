@@ -54,6 +54,9 @@ Key components follow a modular pattern:
   - Next-gen formats (WebP, AVIF) with lossy compression tuned for web delivery
   - Placeholder images for lazy loading
   - Automatic manifest generation for srcSet management
+- After changing images, run `npm run optimize-images` and commit the originals, the generated variants and `src/config/imageManifest.json`. Keep the `*-placeholder.jpg` naming.
+- The optimizer skips variants that already exist: delete obsolete variants before regenerating an image under the same filename.
+- It never upscales: an original narrower than the smallest target width (e.g. a 288px portrait vs the 400px team width) gets `variants: []` in the manifest and is served as-is. That is correct, not a missed run.
 
 ### Performance Optimizations
 - Lazy loading for non-critical components and images
@@ -67,5 +70,13 @@ Key components follow a modular pattern:
 - `master` auto-deploys to production; `staging` auto-deploys to a staging preview
 - CNAME file in public/ directory for custom domain
 - A `gh-pages` deploy path also exists via `npm run deploy`
-- Cache and security headers are configured in `public/_headers`
-- Homepage configured in package.json for proper routing
+- Cache and security headers are configured in `public/_headers`; `/static/*` is cached as immutable, which is why Vite writes hashed bundles to `build/static/`
+- Netlify builds with Node 22 from `.nvmrc`
+
+## Conventions
+
+- JavaScript/JSX with two-space indentation, semicolons and single quotes. PascalCase components (`TeamCard.jsx`), `use`-prefixed hooks, camelCase helpers. Prefer Tailwind classes in JSX; shared CSS utilities go in `src/index.css`.
+- JSX only in `.jsx` files; read environment values from `import.meta.env`, not `process.env`.
+- Tests live beside the code as `*.test.js` / `*.test.jsx` and use Vitest APIs (`vi.mock`, `vi.fn`, `vi.useFakeTimers`); check visible behavior and accessible roles.
+- Before pushing, run `npm run lint`, `npx vitest run` and `npm run build`.
+- Commits use short imperative subjects (e.g. `Remove team titles and unrendered bios from the site`), one focused change each.

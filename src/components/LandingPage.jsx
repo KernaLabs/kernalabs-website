@@ -541,7 +541,7 @@ const LandingPage = ({ contentReady = true }) => {
             <AnimatedSection animation="fadeIn" delay={150} className="text-center lg:text-right lg:w-[70%]">
               <img src="/images/icons/brand/TextOnlyLogo.svg?v=2" alt="Kerna Labs" className="mx-auto lg:ml-auto lg:mr-0 mb-2 sm:mb-4 w-full max-w-[280px] sm:max-w-md lg:max-w-none h-auto opacity-10 select-none" />
               <p className="text-kerna-beige text-fluid-sm font-body">
-                © 2025 Kerna Labs
+                © 2026 Kerna Labs
               </p>
             </AnimatedSection>
           </div>

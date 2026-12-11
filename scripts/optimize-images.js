@@ -1,7 +1,11 @@
 const sharp = require('sharp');
 const fs = require('fs-extra');
 const path = require('path');
-const glob = require('glob');
+const { globSync } = require('glob');
+
+// glob 9+ returns matches in walk order; sort like glob 8 did so the manifest
+// and logs stay stable between runs.
+const findFiles = (pattern) => globSync(pattern).sort((a, b) => a.localeCompare(b, 'en'));
 
 // Configuration with comprehensive sizes for modern displays
 const config = {
@@ -185,7 +189,7 @@ async function generateManifest() {
   
   const manifest = {};
   const pattern = path.join(config.publicDir, '**/*.{jpg,jpeg,png,webp,avif}');
-  const allImages = glob.sync(pattern);
+  const allImages = findFiles(pattern);
   
   // Group images by base name
   for (const imagePath of allImages) {
@@ -240,7 +244,7 @@ async function optimizeImages() {
   
   // Find all images in public/images
   const pattern = path.join(config.publicDir, '**/*.{jpg,jpeg,png,JPG,JPEG,PNG}');
-  const images = glob.sync(pattern);
+  const images = findFiles(pattern);
   
   // Filter out already optimized images
   const imagesToProcess = images.filter(img => {
@@ -264,7 +268,7 @@ async function optimizeImages() {
   
   // Generate size report
   const optimizedPattern = path.join(config.publicDir, '**/*.{webp,avif}');
-  const optimizedImages = glob.sync(optimizedPattern);
+  const optimizedImages = findFiles(optimizedPattern);
   console.log(`\n✓ Generated ${optimizedImages.length} optimized images`);
 }
 

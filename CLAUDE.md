@@ -16,8 +16,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npm run build:with-images` - Run image optimization before building for production
 
 ### Deployment
-- `npm run predeploy` - Runs build before deployment
-- `npm run deploy` - Deploy to GitHub Pages (configured for https://kernalabs.ai)
+- No manual deploy command: Netlify deploys on push (`staging` → staging preview, `master` → production)
 
 ## Architecture
 
@@ -69,7 +68,6 @@ Key components follow a modular pattern:
 - Deployed via Netlify at https://kernalabs.ai
 - `master` auto-deploys to production; `staging` auto-deploys to a staging preview
 - CNAME file in public/ directory for custom domain
-- A `gh-pages` deploy path also exists via `npm run deploy`
 - Cache and security headers are configured in `public/_headers`; `/static/*` is cached as immutable, which is why Vite writes hashed bundles to `build/static/`
 - Netlify builds with Node 22 from `.nvmrc`
 

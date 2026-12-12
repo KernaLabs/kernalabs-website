@@ -2,7 +2,6 @@
   "name": "kernalabs-website",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://kernalabs.ai",
   "dependencies": {
     "@fullstory/browser": "^2.1.2",
     "fs-extra": "^11.3.0",
@@ -11,8 +10,6 @@
     "sharp": "^0.35.6"
   },
   "scripts": {
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d build",
     "start": "vite",
     "build": "vite build",
     "build:with-images": "npm run optimize-images && npm run build",
@@ -44,7 +41,6 @@
     "eslint": "^10.16.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
-    "gh-pages": "^6.2.0",
     "glob": "^15.0.3",
     "globals": "^17.15.0",
     "jsdom": "^27.0.1",

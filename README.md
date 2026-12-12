@@ -29,7 +29,6 @@ npm start        # run the dev server at http://localhost:3000
 | `npm run lint` | Lint with ESLint |
 | `npm run optimize-images` | Generate responsive image variants and refresh `src/config/imageManifest.json` |
 | `npm run build:with-images` | Optimize images, then build for production |
-| `npm run deploy` | Publish `build/` to GitHub Pages |
 
 When you add or change imagery, run `npm run optimize-images` and commit both the
 source images and the generated variants. See `scripts/optimize-images.js` for the
@@ -54,7 +53,5 @@ Production and staging are deployed automatically by **Netlify**:
 
 - `master` → production ([kernalabs.ai](https://kernalabs.ai))
 - `staging` → staging preview
-
-A `gh-pages` deploy path also exists via `npm run deploy`.
 
 Cache headers and security headers are configured in `public/_headers`.

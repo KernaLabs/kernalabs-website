@@ -67,7 +67,7 @@ Key components follow a modular pattern:
 ### Deployment Configuration
 - Deployed via Netlify at https://kernalabs.ai; build command and publish directory are set in `netlify.toml`, which overrides the Netlify UI
 - `master` auto-deploys to production; `staging` auto-deploys to a staging preview
-- CNAME file in public/ directory for custom domain
+- The kernalabs.ai custom domain is configured in Netlify, not in the repo
 - Cache and security headers are configured in `public/_headers`; `/static/*` is cached as immutable, which is why Vite writes hashed bundles to `build/static/`
 - Netlify builds with Node 22 from `.nvmrc`
 

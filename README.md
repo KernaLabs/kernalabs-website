@@ -54,4 +54,5 @@ Production and staging are deployed automatically by **Netlify**:
 - `master` → production ([kernalabs.ai](https://kernalabs.ai))
 - `staging` → staging preview
 
-Cache headers and security headers are configured in `public/_headers`.
+The build command and publish directory live in `netlify.toml`.
+Cache and security headers are configured in `public/_headers`.

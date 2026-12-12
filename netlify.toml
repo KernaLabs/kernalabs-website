@@ -1,0 +1,5 @@
+# Netlify build settings. Values here override the ones in the Netlify UI.
+# Node version comes from .nvmrc; cache and security headers from public/_headers.
+[build]
+  command = "npm run build"
+  publish = "build"

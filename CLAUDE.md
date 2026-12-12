@@ -65,7 +65,7 @@ Key components follow a modular pattern:
 - Throttled scroll and resize event handlers
 
 ### Deployment Configuration
-- Deployed via Netlify at https://kernalabs.ai
+- Deployed via Netlify at https://kernalabs.ai; build command and publish directory are set in `netlify.toml`, which overrides the Netlify UI
 - `master` auto-deploys to production; `staging` auto-deploys to a staging preview
 - CNAME file in public/ directory for custom domain
 - Cache and security headers are configured in `public/_headers`; `/static/*` is cached as immutable, which is why Vite writes hashed bundles to `build/static/`
